@@ -299,7 +299,7 @@ static func _numeric_bounds(low: Array, high: Array) -> bool:
 
 static func format_report(r: Dictionary) -> String:
 	var m: Dictionary = r.metrics
-	var lines := PackedStringArray(["GODOT ASSET DOCTOR | 0.1.0", "Asset: " + String(r.path).get_file(), "Status: " + ("PASS" if r.ok and r.warnings.is_empty() else ("WARNINGS" if r.ok else "ERRORS")), "", "File: %.2f MiB" % (float(m.file_bytes) / 1048576.0), "Meshes / primitives: %d / %d" % [m.meshes, m.primitives], "Vertex entries / estimated triangles: %d / %d" % [m.vertices, m.triangles], "Materials / textures / images: %d / %d / %d" % [m.materials, m.textures, m.images], "PNG/JPEG dimensions checked: %d" % m.image_dimensions_checked, "Local / missing / unchecked references: %d / %d / %d" % [m.local_refs, m.missing_refs, m.unchecked_refs], ""])
+	var lines := PackedStringArray(["GODOT ASSET DOCTOR | 0.2.0", "Asset: " + String(r.path).get_file(), "Status: " + ("PASS" if r.ok and r.warnings.is_empty() else ("WARNINGS" if r.ok else "ERRORS")), "", "File: %.2f MiB" % (float(m.file_bytes) / 1048576.0), "Meshes / primitives: %d / %d" % [m.meshes, m.primitives], "Vertex entries / estimated triangles: %d / %d" % [m.vertices, m.triangles], "Materials / textures / images: %d / %d / %d" % [m.materials, m.textures, m.images], "PNG/JPEG dimensions checked: %d" % m.image_dimensions_checked, "Local / missing / unchecked references: %d / %d / %d" % [m.local_refs, m.missing_refs, m.unchecked_refs], ""])
 	for e in r.errors:
 		lines.append("ERROR: " + str(e))
 	for w in r.warnings:
